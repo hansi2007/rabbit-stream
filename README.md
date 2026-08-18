@@ -6,9 +6,12 @@ It provides low-level TCP communication with a RabbitMQ broker over the native S
 
 ## Requirements
 
-- PHP 8.1+
-- RabbitMQ with the `rabbitmq_stream` plugin enabled
+## Requirements
 
+- PHP 8.1+
+- Composer
+- RabbitMQ with the `rabbitmq_stream` plugin enabled
+- 
 ## Installation
 
 ```bash
@@ -62,6 +65,7 @@ use CrazyGoat\RabbitStream\Client\ConfirmationStatus;
 // Connect (handshake and authentication handled automatically)
 $connection = Connection::create(
     host: '127.0.0.1',
+    port: 5552,
     user: 'guest',
     password: 'guest'
 );
@@ -161,7 +165,7 @@ See `examples/simple_publisher.php` for a full working example.
 
 ## Protocol Implementation Status
 
-Protocol reference: https://github.com/rabbitmq/rabbitmq-server/blob/main/deps/rabbitmq_stream/docs/PROTOCOL.adoc
+Protocol reference: [RabbitMQ Stream Protocol](https://github.com/rabbitmq/rabbitmq-server/blob/main/deps/rabbitmq_stream/docs/PROTOCOL.adoc)
 
 ### Connection & Authentication
 
